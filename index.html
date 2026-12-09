@@ -1,0 +1,2112 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aurelia Ridge — Alpine Sanctuary</title>
+
+    <!-- Google Fonts: Playfair Display & Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Manrope", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      body {
+        font-family: "Manrope", sans-serif;
+        background-color: #e9ede6;
+        color: #252c29;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-serif {
+        font-family: "Playfair Display", serif;
+      }
+      /* Custom subtle scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f7f8f3;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #a5b99a;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-[#E9EDE6] text-[#252C29] selection:bg-[#183F32] selection:text-white">
+    <!-- ======================================================================
+         FLOATING DEVICE PREVIEW SWITCHER (Auto / Desktop / Tablet / Mobile)
+         ====================================================================== -->
+    <div
+      class="fixed bottom-4 left-4 z-50 flex items-center gap-1 rounded-full bg-[#252C29]/95 p-1.5 text-white shadow-xl backdrop-blur-md border border-white/15"
+    >
+      <button
+        type="button"
+        data-preview-btn="responsive"
+        onclick="setPreviewMode('responsive')"
+        class="preview-btn flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition bg-[#183F32] text-white"
+      >
+        <span>Auto</span>
+      </button>
+      <button
+        type="button"
+        data-preview-btn="desktop"
+        onclick="setPreviewMode('desktop')"
+        class="preview-btn flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium transition text-white/75 hover:text-white"
+      >
+        <i data-lucide="monitor" class="h-3.5 w-3.5"></i>
+        <span class="hidden sm:inline">Desktop</span>
+      </button>
+      <button
+        type="button"
+        data-preview-btn="tablet"
+        onclick="setPreviewMode('tablet')"
+        class="preview-btn flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium transition text-white/75 hover:text-white"
+      >
+        <i data-lucide="tablet" class="h-3.5 w-3.5"></i>
+        <span class="hidden sm:inline">Tablet</span>
+      </button>
+      <button
+        type="button"
+        data-preview-btn="mobile"
+        onclick="setPreviewMode('mobile')"
+        class="preview-btn flex items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-medium transition text-white/75 hover:text-white"
+      >
+        <i data-lucide="smartphone" class="h-3.5 w-3.5"></i>
+        <span class="hidden sm:inline">Mobile</span>
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         MAIN VIEWPORT SHELL
+         ====================================================================== -->
+    <div id="viewport-shell" class="w-full bg-[#F7F8F3] overflow-x-clip">
+      <!-- ====================================================================
+           04 — NAVIGATION BAR
+           ==================================================================== -->
+      <header
+        id="main-header"
+        class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-gradient-to-b from-[#183F32]/75 to-transparent text-white"
+      >
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10 py-4">
+          <!-- Brand Logo -->
+          <a href="#home" class="group flex items-center gap-3 focus:outline-none">
+            <div
+              id="nav-logo-badge"
+              class="flex h-10 w-10 items-center justify-center rounded-full border transition border-white/40 bg-white/10 text-white backdrop-blur-sm"
+            >
+              <i data-lucide="mountain" class="h-5 w-5"></i>
+            </div>
+            <div class="leading-tight">
+              <span class="block font-serif text-lg sm:text-xl font-semibold tracking-wide">
+                Aurelia Ridge
+              </span>
+              <span
+                id="nav-logo-sub"
+                class="block text-[10px] uppercase tracking-[0.22em] text-[#B9D8E8]"
+              >
+                Alpine Sanctuary
+              </span>
+            </div>
+          </a>
+
+          <!-- Desktop Horizontal Links -->
+          <nav
+            id="desktop-nav"
+            aria-label="Primary Navigation"
+            class="hidden lg:flex items-center gap-6 text-sm font-medium"
+          >
+            <a href="#home" class="nav-link transition hover:opacity-75 text-white/95">Home</a>
+            <a href="#about" class="nav-link transition hover:opacity-75 text-white/95">About</a>
+            <a href="#rooms" class="nav-link transition hover:opacity-75 text-white/95">Rooms &amp; Suites</a>
+            <a href="#facilities" class="nav-link transition hover:opacity-75 text-white/95">Facilities</a>
+            <a href="#experiences" class="nav-link transition hover:opacity-75 text-white/95">Experiences</a>
+            <a href="#gallery" class="nav-link transition hover:opacity-75 text-white/95">Gallery</a>
+            <a href="#location" class="nav-link transition hover:opacity-75 text-white/95">Location</a>
+            <a href="#contact" class="nav-link transition hover:opacity-75 text-white/95">Contact</a>
+          </nav>
+
+          <!-- Desktop CTA + Mobile Hamburger -->
+          <div class="flex items-center gap-3">
+            <button
+              id="nav-book-btn"
+              type="button"
+              onclick="openBookingModal()"
+              class="hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold transition shadow-sm bg-white text-[#183F32] hover:bg-[#B9D8E8]"
+            >
+              <span>Book Now</span>
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+
+            <button
+              id="mobile-menu-toggle"
+              type="button"
+              aria-label="Toggle Menu"
+              onclick="toggleMobileMenu()"
+              class="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border transition border-white/30 bg-white/10 text-white backdrop-blur-sm"
+            >
+              <i id="menu-icon-open" data-lucide="menu" class="h-5 w-5"></i>
+              <i id="menu-icon-close" data-lucide="x" class="h-5 w-5 hidden"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile / Tablet Drawer Menu -->
+        <div
+          id="mobile-drawer"
+          class="hidden border-t border-black/10 bg-[#F7F8F3] text-[#252C29] shadow-xl"
+        >
+          <div class="mx-auto flex max-w-7xl flex-col space-y-1 px-5 py-5">
+            <a href="#home" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">Home</a>
+            <a href="#about" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">About</a>
+            <a href="#rooms" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">Rooms &amp; Suites</a>
+            <a href="#facilities" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">Facilities</a>
+            <a href="#experiences" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">Experiences</a>
+            <a href="#gallery" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">Gallery</a>
+            <a href="#location" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">Location</a>
+            <a href="#contact" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-base font-medium text-[#252C29] transition hover:bg-[#A5B99A]/25 hover:text-[#183F32]">Contact</a>
+            <div class="pt-3">
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="flex w-full items-center justify-center gap-2 rounded-full bg-[#183F32] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#244C65]"
+              >
+                <i data-lucide="calendar" class="h-4 w-4"></i>
+                <span>Book Your Stay via WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ====================================================================
+           03 — HOMEPAGE / CINEMATIC HERO SECTION
+           ==================================================================== -->
+      <section
+        id="home"
+        class="relative flex min-h-[92vh] w-full flex-col justify-between overflow-hidden bg-[#183F32] pt-24 pb-10 text-white"
+      >
+        <img
+          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=85"
+          alt="Sweeping mountain valley and alpine peaks at Aurelia Ridge"
+          class="absolute inset-0 h-full w-full object-cover object-center scale-[1.02]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#183F32]/65 via-[#183F32]/45 to-[#183F32]/85"></div>
+
+        <!-- Hero Headline & CTAs -->
+        <div class="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 py-10">
+          <div class="max-w-3xl space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-widest uppercase text-[#B9D8E8] backdrop-blur-sm">
+              <i data-lucide="mountain" class="h-3.5 w-3.5 text-[#A5B99A]"></i>
+              <span>Valenbrook Highlands · Demo Sanctuary</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.08] tracking-tight text-white">
+              Escape to the Mountains. Rediscover Yourself.
+            </h1>
+
+            <p class="max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-white/90 font-light">
+              Experience the perfect balance of luxury, comfort, and nature in your own private mountain sanctuary.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+              <a
+                href="#rooms"
+                class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#183F32] shadow-lg transition hover:bg-[#B9D8E8]"
+              >
+                <span>Explore Our Rooms</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="inline-flex items-center gap-2 rounded-full border border-white/45 bg-[#244C65]/80 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-[#244C65]"
+              >
+                <i data-lucide="calendar" class="h-4 w-4"></i>
+                <span>Book Your Stay</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Booking Search Bar -->
+        <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
+          <form
+            onsubmit="handleHeroSearch(event)"
+            class="rounded-2xl sm:rounded-3xl bg-[#F7F8F3]/95 p-4 sm:p-5 text-[#252C29] shadow-2xl backdrop-blur-md border border-white/60"
+          >
+            <div
+              id="hero-search-grid"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-end"
+            >
+              <div>
+                <label for="search-checkin" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#244C65]">
+                  Check-in Date
+                </label>
+                <input
+                  id="search-checkin"
+                  type="date"
+                  class="w-full rounded-xl border border-[#183F32]/15 bg-white px-3.5 py-2.5 text-sm text-[#252C29] focus:border-[#183F32] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="search-checkout" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#244C65]">
+                  Check-out Date
+                </label>
+                <input
+                  id="search-checkout"
+                  type="date"
+                  class="w-full rounded-xl border border-[#183F32]/15 bg-white px-3.5 py-2.5 text-sm text-[#252C29] focus:border-[#183F32] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="search-adults" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#244C65]">
+                  Adults
+                </label>
+                <select
+                  id="search-adults"
+                  class="w-full rounded-xl border border-[#183F32]/15 bg-white px-3.5 py-2.5 text-sm text-[#252C29] focus:border-[#183F32] focus:outline-none"
+                >
+                  <option value="1">1 Adult</option>
+                  <option value="2" selected>2 Adults</option>
+                  <option value="3">3 Adults</option>
+                  <option value="4">4 Adults</option>
+                  <option value="5">5 Adults</option>
+                  <option value="6">6 Adults</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="search-children" class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-[#244C65]">
+                  Children
+                </label>
+                <select
+                  id="search-children"
+                  class="w-full rounded-xl border border-[#183F32]/15 bg-white px-3.5 py-2.5 text-sm text-[#252C29] focus:border-[#183F32] focus:outline-none"
+                >
+                  <option value="0" selected>0 Children</option>
+                  <option value="1">1 Child</option>
+                  <option value="2">2 Children</option>
+                  <option value="3">3 Children</option>
+                  <option value="4">4 Children</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="flex h-[42px] w-full items-center justify-center gap-2 rounded-xl bg-[#183F32] px-5 text-sm font-semibold text-white transition hover:bg-[#244C65]"
+              >
+                <span>Search Availability</span>
+              </button>
+            </div>
+            <p id="search-banner" class="hidden mt-3 text-xs font-medium text-[#183F32]"></p>
+          </form>
+
+          <!-- Subtle Scroll Indicator -->
+          <div class="mt-5 flex items-center justify-between text-xs text-white/75">
+            <span>Scroll to explore sanctuary</span>
+            <a href="#about" class="inline-flex items-center gap-1.5 hover:text-white transition">
+              <span class="h-2 w-2 rounded-full bg-[#A5B99A] animate-pulse"></span>
+              <span>Our Story</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           05 — ABOUT THE HOMESTAY
+           ==================================================================== -->
+      <section id="about" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-20 sm:py-24">
+        <div id="about-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Image Composition -->
+          <div class="lg:col-span-6 relative">
+            <div class="overflow-hidden rounded-3xl shadow-xl">
+              <img
+                src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1600&q=85"
+                alt="Warm Scandinavian timber mountain retreat surrounded by nature"
+                class="h-[380px] sm:h-[480px] w-full object-cover"
+              />
+            </div>
+            <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 w-full sm:w-56 overflow-hidden rounded-2xl border-4 border-[#F7F8F3] shadow-lg">
+              <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85"
+                alt="Highland peaks and green valley vista"
+                class="h-36 w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Right Editorial Brand Story -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#244C65]">
+              About Aurelia Ridge
+            </span>
+
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight text-[#183F32]">
+              Quiet Nordic Architecture Built for Slow Mountain Living
+            </h2>
+
+            <p class="text-base leading-relaxed text-[#252C29]/85">
+              Conceived as a peaceful high-altitude retreat, <strong>Aurelia Ridge</strong> pairs clean Scandinavian timber craft with tranquil alpine landscapes. Every space is shaped by natural daylight, breathable materials, and unhurried stillness so guests can disconnect from noise and reconnect with nature.
+            </p>
+
+            <p class="text-base leading-relaxed text-[#252C29]/80">
+              Whether arriving for a restorative solo pause, a family escape, or a romantic mountain getaway, our intimate collection of rooms, cabins, and lakefront living balances refined comfort with authentic outdoor access.
+            </p>
+
+            <!-- 4 Key Features -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="rounded-2xl border border-[#183F32]/10 bg-white p-4 shadow-sm">
+                <div class="flex items-center gap-2 text-[#183F32] font-semibold text-sm">
+                  <span class="h-2 w-2 rounded-full bg-[#A5B99A]"></span>
+                  <span>Mountain Views</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-[#252C29]/75 leading-relaxed">
+                  Sweeping ridge vistas, alpine light, and serene horizons.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-[#183F32]/10 bg-white p-4 shadow-sm">
+                <div class="flex items-center gap-2 text-[#183F32] font-semibold text-sm">
+                  <span class="h-2 w-2 rounded-full bg-[#A5B99A]"></span>
+                  <span>Private Comfort</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-[#252C29]/75 leading-relaxed">
+                  Thoughtful acoustics, plush bedding, and calm spaces.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-[#183F32]/10 bg-white p-4 shadow-sm">
+                <div class="flex items-center gap-2 text-[#183F32] font-semibold text-sm">
+                  <span class="h-2 w-2 rounded-full bg-[#A5B99A]"></span>
+                  <span>Nature Experiences</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-[#252C29]/75 leading-relaxed">
+                  Trails, stargazing skies, and lakeside stillness at your door.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-[#183F32]/10 bg-white p-4 shadow-sm">
+                <div class="flex items-center gap-2 text-[#183F32] font-semibold text-sm">
+                  <span class="h-2 w-2 rounded-full bg-[#A5B99A]"></span>
+                  <span>Premium Hospitality</span>
+                </div>
+                <p class="mt-1.5 text-xs sm:text-sm text-[#252C29]/75 leading-relaxed">
+                  Attentive, warm hosting tailored to a relaxed pace.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           06 — ROOMS & SUITES
+           ==================================================================== -->
+      <section id="rooms" class="bg-white/70 border-y border-[#183F32]/10 py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div class="max-w-2xl space-y-3">
+              <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#244C65]">
+                Rooms &amp; Suites
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#183F32]">
+                Four Distinct Sanctuaries, One Peaceful Horizon
+              </h2>
+              <p class="text-sm sm:text-base text-[#252C29]/80">
+                Each accommodation category is individually crafted with its own atmosphere, layout, and scenic perspective.
+              </p>
+            </div>
+          </div>
+
+          <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           07 — FACILITIES & AMENITIES
+           ==================================================================== -->
+      <section id="facilities" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-20 sm:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#244C65]">
+              Facilities &amp; Amenities
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#183F32]">
+              Thoughtful Conveniences Across Every Corner
+            </h2>
+            <p class="text-sm sm:text-base text-[#252C29]/80 max-w-2xl">
+              Designed around comfort, simplicity, and smooth mountain living from the moment you arrive.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-3xl shadow-md">
+              <img
+                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85"
+                alt="Scenic swimming pool and resort grounds"
+                class="h-52 w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="facilities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5"></div>
+      </section>
+
+      <!-- ====================================================================
+           08 — EXPERIENCES & ACTIVITIES
+           ==================================================================== -->
+      <section id="experiences" class="bg-[#183F32] py-20 sm:py-24 text-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div class="max-w-2xl space-y-3 mb-12">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#B9D8E8]">
+              Experiences &amp; Activities
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-white">
+              Moments That Stay With You Long After Check-Out
+            </h2>
+            <p class="text-sm sm:text-base text-white/80">
+              From crisp dawn light over alpine crests to quiet evenings by the water and fire.
+            </p>
+          </div>
+
+          <div id="experiences-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           09 — PHOTO GALLERY
+           ==================================================================== -->
+      <section id="gallery" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-20 sm:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div class="space-y-3">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#244C65]">
+              Photo Gallery
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#183F32]">
+              A Visual Walk Through Aurelia Ridge
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#252C29]/75">
+            Tap any photograph to view full-screen with keyboard or button navigation.
+          </p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="gallery-tabs" class="flex flex-wrap gap-2 mb-10"></div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- ====================================================================
+           12 — TESTIMONIALS & REVIEWS (Clearly Marked Fictional Demo Reviews)
+           ==================================================================== -->
+      <section class="bg-white/75 border-y border-[#183F32]/10 py-20 sm:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#244C65]">
+                Guest Impressions
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-[#183F32]">
+                Stories From Mountain Stays
+              </h2>
+            </div>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#B9D8E8]/40 px-3.5 py-1.5 text-xs font-medium text-[#244C65]">
+              <i data-lucide="alert-circle" class="h-3.5 w-3.5"></i>
+              <span>Sample Demo Reviews (Not Verified Customer Reviews)</span>
+            </span>
+          </div>
+
+          <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           11 — LOCATION & CONTACT (Clearly Marked Fictional Demo Info)
+           ==================================================================== -->
+      <section id="location" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-20 sm:py-24">
+        <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-[#244C65]">
+              Location &amp; Contact
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#183F32]">
+              Valenbrook Ridge, High Crest Valley
+            </h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-[#A5B99A]/30 px-3.5 py-1.5 text-xs font-semibold text-[#183F32]">
+            <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
+            <span>Fictional Demo Address &amp; Contact Info</span>
+          </span>
+        </div>
+
+        <div id="location-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Map & Distances Card -->
+          <div class="lg:col-span-7 overflow-hidden rounded-3xl border border-[#183F32]/15 bg-white shadow-sm">
+            <div class="relative h-64 sm:h-72 w-full overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85"
+                alt="Stylized alpine valley map backdrop"
+                class="h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-[#183F32]/65 backdrop-blur-[1px] flex flex-col justify-between p-6 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-[#B9D8E8]">
+                    Interactive Route Overview (Demo)
+                  </span>
+                  <span class="text-xs text-white/80">Elev. 1,640m</span>
+                </div>
+                <div class="rounded-2xl bg-[#252C29]/85 p-4 border border-white/15">
+                  <div class="flex items-start gap-3">
+                    <i data-lucide="map-pin" class="h-5 w-5 shrink-0 text-[#A5B99A] mt-0.5"></i>
+                    <div>
+                      <p class="font-semibold text-sm">Aurelia Ridge Sanctuary (Demo Property)</p>
+                      <p class="text-xs text-white/80 mt-0.5">
+                        88 Cedar Crest Scenic Road, High Crest Valley, Valenbrook District (Fictional Demo Location)
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-serif text-lg font-semibold text-[#183F32] mb-3">
+                Nearby Attractions &amp; Estimated Drive Times
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <div class="flex items-center justify-between rounded-xl bg-[#F7F8F3] px-4 py-2.5">
+                  <span class="font-medium text-[#252C29]">Mirror Basin Turquoise Lake</span>
+                  <span class="text-xs font-semibold text-[#244C65]">8 min drive</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-[#F7F8F3] px-4 py-2.5">
+                  <span class="font-medium text-[#252C29]">Whispering Pine Trailhead</span>
+                  <span class="text-xs font-semibold text-[#244C65]">5 min drive</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-[#F7F8F3] px-4 py-2.5">
+                  <span class="font-medium text-[#252C29]">High Crest Summit Overlook</span>
+                  <span class="text-xs font-semibold text-[#244C65]">22 min drive</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-[#F7F8F3] px-4 py-2.5">
+                  <span class="font-medium text-[#252C29]">Valenbrook Alpine Village</span>
+                  <span class="text-xs font-semibold text-[#244C65]">18 min drive</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Card -->
+          <div
+            id="contact"
+            class="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-[#183F32] p-7 text-white shadow-lg"
+          >
+            <div class="space-y-5">
+              <h3 class="font-serif text-2xl sm:text-3xl font-medium">Plan Your Stay With Us</h3>
+              <p class="text-sm text-white/80 leading-relaxed">
+                Reach out for room guidance, custom family stays, or reservation inquiries. All contact details below are fictional demo placeholders.
+              </p>
+
+              <div class="space-y-3.5 pt-2 text-sm">
+                <div class="flex items-center gap-3">
+                  <i data-lucide="phone" class="h-4 w-4 text-[#B9D8E8]"></i>
+                  <span id="contact-phone-display">+60123456789 (Demo Desk)</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <i data-lucide="mail" class="h-4 w-4 text-[#B9D8E8]"></i>
+                  <span>stays@aureliaridge-demo.example</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <i data-lucide="clock" class="h-4 w-4 text-[#B9D8E8]"></i>
+                  <span>24/7 Concierge &amp; Guest Support</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-3">
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-[#183F32] transition hover:bg-[#B9D8E8]"
+              >
+                <i data-lucide="calendar" class="h-4 w-4"></i>
+                <span>Open Booking Inquiry Form</span>
+              </button>
+              <a
+                id="whatsapp-direct-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center gap-2 rounded-full border border-white/35 bg-[#244C65] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#244C65]/80"
+              >
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                <span>Chat on WhatsApp (Demo)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           13 — FOOTER
+           ==================================================================== -->
+      <footer class="bg-[#252C29] text-white pt-16 pb-24 sm:pb-12">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+          <div
+            id="footer-grid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15"
+          >
+            <!-- Brand -->
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#183F32] text-white">
+                  <i data-lucide="mountain" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <span class="block font-serif text-xl font-semibold">Aurelia Ridge</span>
+                  <span class="block text-[10px] uppercase tracking-[0.2em] text-[#A5B99A]">Alpine Sanctuary</span>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                A fictional luxury mountain homestay concept blending Scandinavian calm, alpine views, and warm hospitality.
+              </p>
+              <div class="flex items-center gap-3 pt-1">
+                <a href="#gallery" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-[#183F32] hover:text-white transition">
+                  <i data-lucide="instagram" class="h-4 w-4"></i>
+                </a>
+                <a href="#gallery" aria-label="Facebook" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-[#183F32] hover:text-white transition">
+                  <i data-lucide="facebook" class="h-4 w-4"></i>
+                </a>
+                <a href="#experiences" aria-label="YouTube" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-[#183F32] hover:text-white transition">
+                  <i data-lucide="youtube" class="h-4 w-4"></i>
+                </a>
+                <a id="footer-whatsapp-icon" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 hover:bg-[#183F32] hover:text-white transition">
+                  <i data-lucide="message-circle" class="h-4 w-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Navigation -->
+            <div>
+              <h4 class="font-serif text-base font-semibold text-white mb-4">Navigation</h4>
+              <ul class="space-y-2 text-sm text-white/75">
+                <li><a href="#home" class="hover:text-[#B9D8E8] transition">Home</a></li>
+                <li><a href="#about" class="hover:text-[#B9D8E8] transition">About</a></li>
+                <li><a href="#rooms" class="hover:text-[#B9D8E8] transition">Rooms &amp; Suites</a></li>
+                <li><a href="#facilities" class="hover:text-[#B9D8E8] transition">Facilities</a></li>
+                <li><a href="#experiences" class="hover:text-[#B9D8E8] transition">Experiences</a></li>
+                <li><a href="#gallery" class="hover:text-[#B9D8E8] transition">Gallery</a></li>
+                <li><a href="#location" class="hover:text-[#B9D8E8] transition">Location</a></li>
+                <li><a href="#contact" class="hover:text-[#B9D8E8] transition">Contact</a></li>
+              </ul>
+            </div>
+
+            <!-- Room Categories -->
+            <div>
+              <h4 class="font-serif text-base font-semibold text-white mb-4">Rooms &amp; Suites</h4>
+              <ul class="space-y-2 text-sm text-white/75">
+                <li><button type="button" onclick="openRoomModal('mountain-view-deluxe')" class="text-left hover:text-[#B9D8E8] transition">Mountain View Deluxe Room</button></li>
+                <li><button type="button" onclick="openRoomModal('forest-family-suite')" class="text-left hover:text-[#B9D8E8] transition">Forest Family Suite</button></li>
+                <li><button type="button" onclick="openRoomModal('alpine-luxury-cabin')" class="text-left hover:text-[#B9D8E8] transition">Alpine Luxury Cabin</button></li>
+                <li><button type="button" onclick="openRoomModal('lakeside-premium-villa')" class="text-left hover:text-[#B9D8E8] transition">Lakeside Premium Villa</button></li>
+              </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="space-y-3 text-sm text-white/75">
+              <h4 class="font-serif text-base font-semibold text-white mb-4">Contact &amp; Bookings</h4>
+              <p class="flex items-center gap-2">
+                <i data-lucide="globe" class="h-4 w-4 text-[#A5B99A]"></i>
+                <span>Valenbrook Highlands (Demo)</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <i data-lucide="phone" class="h-4 w-4 text-[#A5B99A]"></i>
+                <span id="footer-phone-display">+60123456789</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <i data-lucide="mail" class="h-4 w-4 text-[#A5B99A]"></i>
+                <span>stays@aureliaridge-demo.example</span>
+              </p>
+              <button
+                type="button"
+                onclick="openBookingModal()"
+                class="mt-2 inline-flex items-center gap-2 rounded-full bg-[#183F32] px-4 py-2 text-xs font-semibold text-white hover:bg-[#244C65] transition"
+              >
+                <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+                <span>Book via WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+            <p>© 2026 Aurelia Ridge Alpine Sanctuary. Fictional hospitality demo project.</p>
+            <p>Reservations are inquiry-based and confirmed only after property response.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ======================================================================
+         ROOM DETAIL MODAL
+         ====================================================================== -->
+    <div
+      id="room-modal"
+      role="dialog"
+      aria-modal="true"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-6 backdrop-blur-sm overflow-y-auto"
+    >
+      <div class="relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl bg-[#F7F8F3] text-[#252C29] shadow-2xl">
+        <button
+          type="button"
+          aria-label="Close Room Details"
+          onclick="closeRoomModal()"
+          class="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#252C29] shadow-md hover:bg-white"
+        >
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+
+        <div class="relative h-64 sm:h-80 w-full bg-[#183F32]">
+          <img id="room-modal-img" src="" alt="" class="h-full w-full object-cover" />
+          <button
+            type="button"
+            aria-label="Previous Room Photo"
+            onclick="stepRoomPhoto(-1)"
+            class="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
+          >
+            <i data-lucide="chevron-left" class="h-5 w-5"></i>
+          </button>
+          <button
+            type="button"
+            aria-label="Next Room Photo"
+            onclick="stepRoomPhoto(1)"
+            class="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70"
+          >
+            <i data-lucide="chevron-right" class="h-5 w-5"></i>
+          </button>
+          <div id="room-modal-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5"></div>
+        </div>
+
+        <div id="room-modal-body" class="p-6 sm:p-8 space-y-6 max-h-[65vh] overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         GALLERY LIGHTBOX MODAL
+         ====================================================================== -->
+    <div
+      id="lightbox-modal"
+      role="dialog"
+      aria-modal="true"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+    >
+      <button
+        type="button"
+        aria-label="Close Lightbox"
+        onclick="closeLightbox()"
+        class="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+      >
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <button
+        type="button"
+        aria-label="Previous Image"
+        onclick="stepLightbox(-1)"
+        class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+      >
+        <i data-lucide="chevron-left" class="h-6 w-6"></i>
+      </button>
+
+      <button
+        type="button"
+        aria-label="Next Image"
+        onclick="stepLightbox(1)"
+        class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+      >
+        <i data-lucide="chevron-right" class="h-6 w-6"></i>
+      </button>
+
+      <div class="max-w-5xl w-full space-y-3 text-center">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="mx-auto max-h-[75vh] w-auto rounded-2xl object-contain shadow-2xl"
+        />
+        <div class="text-white">
+          <p id="lightbox-title" class="font-serif text-lg sm:text-xl font-medium"></p>
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-white/75"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         10 — WHATSAPP BOOKING INQUIRY MODAL
+         ====================================================================== -->
+    <div
+      id="booking-modal"
+      role="dialog"
+      aria-modal="true"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-6 backdrop-blur-sm overflow-y-auto"
+    >
+      <div class="relative my-auto w-full max-w-3xl overflow-hidden rounded-3xl bg-[#F7F8F3] text-[#252C29] shadow-2xl">
+        <div class="flex items-center justify-between bg-[#183F32] px-6 py-5 text-white">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-[#B9D8E8]">
+              WhatsApp Reservation Inquiry
+            </span>
+            <h3 class="font-serif text-2xl font-semibold">
+              Book Your Stay at Aurelia Ridge
+            </h3>
+          </div>
+          <button
+            type="button"
+            aria-label="Close Booking Form"
+            onclick="closeBookingModal()"
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25"
+          >
+            <i data-lucide="x" class="h-5 w-5"></i>
+          </button>
+        </div>
+
+        <form
+          id="booking-form"
+          onsubmit="handleConfirmWhatsApp(event)"
+          novalidate
+          class="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto"
+        >
+          <!-- Guest Info -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="book-name" class="mb-1 block text-xs font-semibold text-[#183F32]">Full Name *</label>
+              <input
+                id="book-name"
+                type="text"
+                placeholder="e.g. Elena Rostova"
+                oninput="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+              <p id="err-name" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="book-phone" class="mb-1 block text-xs font-semibold text-[#183F32]">WhatsApp Phone Number *</label>
+              <input
+                id="book-phone"
+                type="tel"
+                placeholder="e.g. +60123456789"
+                oninput="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+              <p id="err-phone" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="book-email" class="mb-1 block text-xs font-semibold text-[#183F32]">Email Address *</label>
+              <input
+                id="book-email"
+                type="email"
+                placeholder="elena@example.com"
+                oninput="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+              <p id="err-email" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+          </div>
+
+          <!-- Room & Dates -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="book-room" class="mb-1 block text-xs font-semibold text-[#183F32]">Selected Room *</label>
+              <select
+                id="book-room"
+                onchange="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              ></select>
+              <p id="err-room" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="book-checkin" class="mb-1 block text-xs font-semibold text-[#183F32]">Check-in Date *</label>
+              <input
+                id="book-checkin"
+                type="date"
+                onchange="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+              <p id="err-checkin" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="book-checkout" class="mb-1 block text-xs font-semibold text-[#183F32]">Check-out Date *</label>
+              <input
+                id="book-checkout"
+                type="date"
+                onchange="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+              <p id="err-checkout" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+          </div>
+
+          <!-- Guests & Requests -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div>
+              <label for="book-adults" class="mb-1 block text-xs font-semibold text-[#183F32]">Adults *</label>
+              <input
+                id="book-adults"
+                type="number"
+                min="1"
+                max="10"
+                value="2"
+                oninput="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+              <p id="err-adults" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+
+            <div>
+              <label for="book-children" class="mb-1 block text-xs font-semibold text-[#183F32]">Children</label>
+              <input
+                id="book-children"
+                type="number"
+                min="0"
+                max="8"
+                value="0"
+                oninput="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+              <p id="err-children" class="hidden mt-1 text-xs text-red-600"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="book-requests" class="mb-1 block text-xs font-semibold text-[#183F32]">Special Requests (Optional)</label>
+              <input
+                id="book-requests"
+                type="text"
+                placeholder="Late arrival, dietary notes, extra pillow..."
+                oninput="updateBookingSummary()"
+                class="w-full rounded-xl border border-[#183F32]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#183F32] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Automatic Booking Summary -->
+          <div class="rounded-2xl border border-[#183F32]/15 bg-white p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-[#183F32]/10 pb-2.5">
+              <h4 class="font-serif text-lg font-semibold text-[#183F32]">Booking Summary</h4>
+              <span class="text-xs font-medium text-[#244C65]">Demo WhatsApp Inquiry (No Payment Charged)</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              <div><span class="text-[#252C29]/70">Guest Name:</span> <strong id="sum-name">—</strong></div>
+              <div><span class="text-[#252C29]/70">Selected Room:</span> <strong id="sum-room">—</strong></div>
+              <div><span class="text-[#252C29]/70">Check-in:</span> <strong id="sum-checkin">—</strong></div>
+              <div><span class="text-[#252C29]/70">Check-out:</span> <strong id="sum-checkout">—</strong></div>
+              <div><span class="text-[#252C29]/70">Total Nights:</span> <strong id="sum-nights">0</strong></div>
+              <div><span class="text-[#252C29]/70">Guests:</span> <strong id="sum-guests">2 Adults, 0 Children</strong></div>
+              <div><span class="text-[#252C29]/70">Price Per Night:</span> <strong id="sum-rate">$0</strong></div>
+              <div><span class="text-[#252C29]/70">Estimated Total:</span> <strong id="sum-total" class="text-base text-[#183F32]">$0</strong></div>
+            </div>
+
+            <div class="flex items-start gap-2 rounded-xl bg-[#B9D8E8]/30 p-3 text-xs text-[#244C65]">
+              <i data-lucide="shield-check" class="h-4 w-4 shrink-0 mt-0.5"></i>
+              <span>
+                Notice: Reservations are <strong>not</strong> automatically confirmed upon clicking WhatsApp. Your booking is confirmed only after the property responds and verifies availability.
+              </span>
+            </div>
+          </div>
+
+          <div id="booking-ready-banner" class="hidden rounded-xl bg-[#A5B99A]/30 px-4 py-3 text-xs sm:text-sm text-[#183F32]"></div>
+
+          <!-- Submit Actions -->
+          <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-1">
+            <button
+              type="button"
+              onclick="closeBookingModal()"
+              class="w-full sm:w-auto rounded-full border border-[#183F32]/25 px-5 py-3 text-sm font-medium text-[#252C29] hover:bg-black/5"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#183F32] px-7 py-3.5 text-sm font-bold tracking-wide text-white shadow-lg transition hover:bg-[#244C65]"
+            >
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              <span>CONFIRM VIA WHATSAPP</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         APPLICATION DATA & INTERACTIVE LOGIC
+         ====================================================================== -->
+    <script>
+      // ======================================================================
+      // CONFIGURABLE DEMO WHATSAPP NUMBER
+      // ======================================================================
+      const DEMO_WHATSAPP_NUMBER = "60123456789";
+
+      const ROOMS_DATA = [
+        {
+          id: "mountain-view-deluxe",
+          code: "ROOM 01",
+          name: "Mountain View Deluxe Room",
+          tagline: "Floor-to-ceiling alpine framing with quiet Nordic warmth",
+          pricePerNight: 420,
+          maxOccupancy: "2 Adults + 1 Child",
+          maxAdults: 2,
+          maxChildren: 1,
+          bedConfiguration: "1 King-Size Canopy Bed",
+          sizeSqm: 48,
+          bathroomDetails: "Rain Shower, Freestanding Soaking Tub & Heated Slate Floor",
+          viewType: "Panoramic South Ridge & Glacier Peaks",
+          checkInOut: "Check-in from 3:00 PM · Check-out until 11:30 AM",
+          accentBadge: "Nordic Minimalist",
+          cardBg: "bg-white border-[#183F32]/10",
+          images: [
+            "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1600&q=85",
+          ],
+          shortDescription:
+            "An intimate sanctuary pairing pale oak joinery and soft wool textures with unobstructed ridge views and a private sunrise balcony.",
+          fullDescription:
+            "Designed for couples and solo travelers seeking serene altitude, the Mountain View Deluxe Room frames dramatic snow-dusted crests through triple-glazed panoramic windows. Step onto your private timber balcony with morning espresso or unwind in the deep stone soaking tub after crisp mountain air.",
+          amenities: [
+            "Private Mountain-View Balcony",
+            "King-Size Organic Linen Bed",
+            "High-Speed Fiber Wi-Fi",
+            "Artisanal Espresso & Tea Bar",
+            "Rainfall Shower & Deep Soaking Tub",
+            "Underfloor Heating & Climate Control",
+            "In-Room Morning Breakfast Tray",
+            "Complimentary Valet Parking",
+          ],
+        },
+        {
+          id: "forest-family-suite",
+          code: "ROOM 02",
+          name: "Forest Family Suite",
+          tagline: "Spacious multi-bedroom sanctuary nestled beside ancient pines",
+          pricePerNight: 640,
+          maxOccupancy: "4 Adults + 2 Children",
+          maxAdults: 4,
+          maxChildren: 2,
+          bedConfiguration: "1 King Bed + 2 Twin Beds + Lounge Daybed",
+          sizeSqm: 86,
+          bathroomDetails: "Two En-Suite Bathrooms, Walk-In Rain Shower & Double Vanity",
+          viewType: "Old-Growth Pine Canopy & Misty Valley",
+          checkInOut: "Check-in from 3:00 PM · Check-out until 12:00 PM",
+          accentBadge: "Family Sanctuary",
+          cardBg: "bg-[#F7F8F3] border-[#A5B99A]/60",
+          images: [
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1600&q=85",
+          ],
+          shortDescription:
+            "Generously proportioned for families, featuring a cozy living lounge, dual sleeping zones, and a peaceful forest-facing balcony.",
+          fullDescription:
+            "Crafted for unhurried family gatherings, the Forest Family Suite separates restful sleeping quarters from a warm central living lounge where everyone can read, play board games, or step out onto the covered forest balcony to watch wildlife move through the pines.",
+          amenities: [
+            "Forest-Facing Covered Balcony",
+            "Dedicated Living & Dining Lounge",
+            "Two Full Bathrooms with Heated Floors",
+            "Kid-Friendly Board Games & Reading Nook",
+            "High-Speed Wi-Fi & Smart Media",
+            "Complimentary Family Breakfast Buffet",
+            "Stroller & High-Chair Access on Request",
+            "Private Reserved Parking",
+          ],
+        },
+        {
+          id: "alpine-luxury-cabin",
+          code: "ROOM 03",
+          name: "Alpine Luxury Cabin",
+          tagline: "Freestanding timber architecture with hearth & private deck",
+          pricePerNight: 790,
+          maxOccupancy: "3 Adults + 2 Children",
+          maxAdults: 3,
+          maxChildren: 2,
+          bedConfiguration: "1 Super King Bed + Optional Loft Sofa Bed",
+          sizeSqm: 104,
+          bathroomDetails: "Spa Stone Bath, Cedar Sauna Accent & Dual Rainfall Showers",
+          viewType: "High-Altitude Peaks & Private Meadow",
+          checkInOut: "Check-in from 3:00 PM · Check-out until 12:00 PM",
+          accentBadge: "Private Hearth Cabin",
+          cardBg: "bg-white border-[#244C65]/20",
+          images: [
+            "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85",
+          ],
+          shortDescription:
+            "A standalone Scandinavian-inspired timber cabin with a crackling hearth, wide mountain windows, and a private outdoor relaxation deck.",
+          fullDescription:
+            "Set apart along a quiet ridge path for heightened privacy, the Alpine Luxury Cabin blends charred larch and warm timber interiors with sweeping mountain vistas. Evenings center around the glowing fireplace and an outdoor cedar deck ideal for stargazing and fireside conversations.",
+          amenities: [
+            "Standalone Cabin & Private Deck",
+            "Indoor Hearth & Outdoor Fire Lounge",
+            "Panoramic Mountain Picture Windows",
+            "Spa Bathroom with Deep Soaking Tub",
+            "Private Outdoor Loungers & Sun Deck",
+            "Gourmet Breakfast & Evening Turndown",
+            "Complimentary Trail Lanterns & Binoculars",
+            "Dedicated Driveway Parking",
+          ],
+        },
+        {
+          id: "lakeside-premium-villa",
+          code: "ROOM 04",
+          name: "Lakeside Premium Villa",
+          tagline: "Signature waterfront residence with sweeping turquoise lake views",
+          pricePerNight: 980,
+          maxOccupancy: "4 Adults + 2 Children",
+          maxAdults: 4,
+          maxChildren: 2,
+          bedConfiguration: "2 Master Suites (King Beds) + Expansive Salon",
+          sizeSqm: 142,
+          bathroomDetails: "Two Luxury Marble & Slate Suites, Freestanding Tub & Rain Showers",
+          viewType: "Turquoise Glacial Lake & Reflected Peaks",
+          checkInOut: "Check-in from 2:30 PM · Check-out until 12:30 PM",
+          accentBadge: "Signature Waterfront",
+          cardBg: "bg-[#F7F8F3] border-[#244C65]/25",
+          images: [
+            "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1600&q=85",
+            "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85",
+          ],
+          shortDescription:
+            "Our flagship villa overlooking calm turquoise alpine waters, complete with a private lakefront terrace, expansive living room, and bespoke service.",
+          fullDescription:
+            "Positioned along the tranquil shoreline of Mirror Basin Lake, the Lakeside Premium Villa offers serene water reflections and dramatic mountain backdrops. Enjoy an expansive living room, dining space for entertaining, and a private lake-view terrace built for golden-hour reflection.",
+          amenities: [
+            "Private Lakefront Terrace & Lounge",
+            "Expansive Living & Dining Salon",
+            "Two En-Suite King Bedrooms",
+            "Panoramic Lake & Mountain Views",
+            "Private Concierge & Breakfast Service",
+            "Complimentary Lakeside Rowboat Access",
+            "High-Speed Wi-Fi & Sound System",
+            "Private Covered Arrival Bay",
+          ],
+        },
+      ];
+
+      const FACILITIES_DATA = [
+        { title: "Free Wi-Fi", desc: "Reliable high-speed connectivity across suites, lounges, and terrace spaces.", icon: "wifi" },
+        { title: "Private Parking", desc: "Secure, well-lit on-site parking bays with easy luggage access.", icon: "car" },
+        { title: "Mountain View Balcony", desc: "Private elevated vantage points designed for crisp alpine mornings.", icon: "mountain" },
+        { title: "Swimming Pool", desc: "Heated scenic pool framed by mountain air and tranquil greenery.", icon: "waves" },
+        { title: "BBQ Area", desc: "Curated outdoor grilling stations for relaxed evening gatherings.", icon: "utensils" },
+        { title: "Outdoor Fireplace", desc: "Warm open-air fire circles for crisp nights under clear skies.", icon: "flame" },
+        { title: "Breakfast Service", desc: "Freshly prepared daily morning fare featuring local mountain produce.", icon: "sparkles" },
+        { title: "Hiking Trails", desc: "Direct access to scenic ridge paths, forest loops, and overlook trails.", icon: "compass" },
+        { title: "Family-Friendly Facilities", desc: "Thoughtful spaces, spacious suites, and welcoming layouts for all ages.", icon: "users" },
+        { title: "24/7 Guest Support", desc: "Round-the-clock on-site host assistance for seamless stays.", icon: "headphones" },
+      ];
+
+      const EXPERIENCES_DATA = [
+        {
+          title: "Sunrise Mountain View",
+          subtitle: "First Light Over High Ridges",
+          description: "Watch golden dawn light touch snow-dusted peaks and drift across quiet alpine valleys with a warm cup in hand.",
+          image: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1600&q=85",
+          icon: "sunrise",
+        },
+        {
+          title: "Nature Hiking",
+          subtitle: "Curated Ridge & Pine Trails",
+          description: "Follow winding forest paths and elevated viewpoints surrounded by crisp air, wildflowers, and expansive horizons.",
+          image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=85",
+          icon: "compass",
+        },
+        {
+          title: "Stargazing",
+          subtitle: "Crisp High-Altitude Night Skies",
+          description: "Far from city glare, step outside to admire clear constellations and deep midnight skies over the peaks.",
+          image: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=85",
+          icon: "sparkles",
+        },
+        {
+          title: "Outdoor BBQ",
+          subtitle: "Open-Air Fireside Feasts",
+          description: "Gather around our outdoor grill terrace for savory seasonal flavors, cool mountain breezes, and unhurried conversation.",
+          image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1600&q=85",
+          icon: "flame",
+        },
+        {
+          title: "Romantic Dinner",
+          subtitle: "Candlelit Mountain Evenings",
+          description: "Celebrate special moments with an intimate, thoughtfully set evening dining experience overlooking serene scenery.",
+          image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85",
+          icon: "heart",
+        },
+        {
+          title: "Photography Spots",
+          subtitle: "Dramatic Peaks, Lakes & Valleys",
+          description: "Capture sweeping landscapes, timber architecture, and shifting natural light from iconic viewpoints across the estate.",
+          image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85",
+          icon: "camera",
+        },
+        {
+          title: "Relaxing by the Lake",
+          subtitle: "Calm Waters & Quiet Reflection",
+          description: "Unwind beside still turquoise waters where mountain silhouettes mirror across the surface in peaceful harmony.",
+          image: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1600&q=85",
+          icon: "waves",
+        },
+      ];
+
+      const GALLERY_CATEGORIES = [
+        "All",
+        "Exterior Architecture",
+        "Bedrooms",
+        "Living Spaces",
+        "Mountain Scenery",
+        "Swimming Pool",
+        "Dining Area",
+        "Outdoor Experiences",
+      ];
+
+      const GALLERY_ITEMS = [
+        {
+          id: "g1",
+          title: "Nordic Timber Cabin Facade",
+          category: "Exterior Architecture",
+          caption: "Warm wood and stone architecture nestled against alpine slopes.",
+          image: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g2",
+          title: "Lakeside Villa Architecture",
+          category: "Exterior Architecture",
+          caption: "Contemporary glass and timber lines overlooking tranquil waters.",
+          image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g3",
+          title: "Mountain View Deluxe Bedroom",
+          category: "Bedrooms",
+          caption: "Serene king suite designed for rest and natural light.",
+          image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g4",
+          title: "Forest Family Suite Quarters",
+          category: "Bedrooms",
+          caption: "Comfortable multi-guest sleeping layout with calm neutral tones.",
+          image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g5",
+          title: "Hearthside Cabin Lounge",
+          category: "Living Spaces",
+          caption: "Cozy fireplace ambiance ideal for cool mountain evenings.",
+          image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g6",
+          title: "Sunlit Sanctuary Living Room",
+          category: "Living Spaces",
+          caption: "Spacious seating area with minimalist Scandinavian character.",
+          image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g7",
+          title: "Glacial Valley & Snow Peaks",
+          category: "Mountain Scenery",
+          caption: "Sweeping alpine ridges and deep blue waters at dusk.",
+          image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g8",
+          title: "Highland Crest Panorama",
+          category: "Mountain Scenery",
+          caption: "Dramatic mountain peaks rising above green valleys.",
+          image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g9",
+          title: "Scenic Resort Pool",
+          category: "Swimming Pool",
+          caption: "Refreshing pool surrounded by calm resort grounds.",
+          image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g10",
+          title: "Morning Breakfast Table",
+          category: "Dining Area",
+          caption: "Freshly prepared morning spread to start the day slowly.",
+          image: "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g11",
+          title: "Evening Dining Atmosphere",
+          category: "Dining Area",
+          caption: "Warm lighting and refined table settings for memorable dinners.",
+          image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85",
+        },
+        {
+          id: "g12",
+          title: "Starlit Alpine Sky",
+          category: "Outdoor Experiences",
+          caption: "Clear night skies above the mountain ridge.",
+          image: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1600&q=85",
+        },
+      ];
+
+      const TESTIMONIALS_DATA = [
+        {
+          name: "Hannah Lindqvist",
+          stayExperience: "3 Nights · Mountain View Deluxe Room",
+          review: "Waking up to misty peaks and quiet pine air felt effortless. Every detail—from the linen bedding to the calm terrace view—made it hard to leave.",
+        },
+        {
+          name: "Daniel & Mei-Ling Tan",
+          stayExperience: "4 Nights · Forest Family Suite",
+          review: "Our children loved the spacious lounge and morning trails while we enjoyed the peaceful forest balcony. The pacing of the entire property feels genuinely restorative.",
+        },
+        {
+          name: "Lucas Meyer",
+          stayExperience: "2 Nights · Alpine Luxury Cabin",
+          review: "Sitting beside the cabin fireplace after a brisk hike and looking out at clear night skies was unforgettable. Thoughtful design without feeling flashy.",
+        },
+        {
+          name: "Amira Al-Mansoor",
+          stayExperience: "3 Nights · Lakeside Premium Villa",
+          review: "The turquoise lake views from the terrace at golden hour were extraordinary. Spacious, quiet, and warmly hosted from arrival to departure.",
+        },
+      ];
+
+      // State
+      let currentPreviewMode = "responsive";
+      let activeRoomObj = null;
+      let activeRoomPhotoIndex = 0;
+      let selectedGalleryCategory = "All";
+      let filteredGalleryItems = [...GALLERY_ITEMS];
+      let activeLightboxIndex = null;
+
+      // Date & Currency Helpers
+      function getOffsetDateISO(daysFromToday) {
+        const d = new Date();
+        d.setDate(d.getDate() + daysFromToday);
+        d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+        return d.toISOString().split("T")[0];
+      }
+
+      function calculateNights(checkIn, checkOut) {
+        if (!checkIn || !checkOut) return 0;
+        const start = new Date(checkIn + "T00:00:00");
+        const end = new Date(checkOut + "T00:00:00");
+        const diff = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+        return diff > 0 ? diff : 0;
+      }
+
+      function formatCurrency(amount) {
+        return "$" + Number(amount || 0).toLocaleString("en-US");
+      }
+
+      // Render Sections
+      function renderRooms() {
+        const container = document.getElementById("rooms-grid");
+        container.innerHTML = ROOMS_DATA.map(
+          (room, idx) => `
+          <article class="room-card group flex flex-col justify-between overflow-hidden rounded-3xl border shadow-sm transition hover:shadow-xl ${room.cardBg}" data-room-index="${idx}">
+            <div>
+              <div class="relative h-64 sm:h-72 w-full overflow-hidden">
+                <img src="${room.images[0]}" alt="${room.name}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div class="absolute top-4 left-4 flex items-center gap-2">
+                  <span class="rounded-full bg-[#183F32]/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-sm">${room.code}</span>
+                  <span class="rounded-full bg-[#B9D8E8]/95 px-3 py-1 text-[11px] font-semibold text-[#183F32] backdrop-blur-sm">${room.accentBadge}</span>
+                </div>
+                <div class="absolute bottom-4 right-4 rounded-2xl bg-[#252C29]/85 px-3.5 py-1.5 text-white backdrop-blur-sm">
+                  <span class="text-base font-bold">${formatCurrency(room.pricePerNight)}</span>
+                  <span class="text-xs text-white/80"> / night</span>
+                </div>
+              </div>
+
+              <div class="p-6 space-y-4">
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-[#183F32]">${room.name}</h3>
+                  <p class="mt-1 text-xs font-medium uppercase tracking-wider text-[#244C65]">${room.tagline}</p>
+                </div>
+
+                <p class="text-sm leading-relaxed text-[#252C29]/80">${room.shortDescription}</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-[#183F32]/10 pt-4 text-xs text-[#252C29]/85">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="users" class="h-4 w-4 shrink-0 text-[#244C65]"></i>
+                    <span><strong>Max Occupancy:</strong> ${room.maxOccupancy}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="bed-double" class="h-4 w-4 shrink-0 text-[#244C65]"></i>
+                    <span><strong>Beds:</strong> ${room.bedConfiguration}</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="maximize-2" class="h-4 w-4 shrink-0 text-[#244C65]"></i>
+                    <span><strong>Size:</strong> ${room.sizeSqm} m²</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="eye" class="h-4 w-4 shrink-0 text-[#244C65]"></i>
+                    <span><strong>View:</strong> ${room.viewType}</span>
+                  </div>
+                  <div class="flex items-start gap-2 sm:col-span-2">
+                    <i data-lucide="bath" class="h-4 w-4 shrink-0 text-[#244C65] mt-0.5"></i>
+                    <span><strong>Bathroom:</strong> ${room.bathroomDetails}</span>
+                  </div>
+                  <div class="flex items-center gap-2 sm:col-span-2 text-[#183F32]/80">
+                    <i data-lucide="clock" class="h-4 w-4 shrink-0 text-[#183F32]"></i>
+                    <span>${room.checkInOut}</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${room.amenities
+                    .slice(0, 4)
+                    .map(
+                      (feat) =>
+                        `<span class="rounded-full bg-[#A5B99A]/25 px-2.5 py-1 text-[11px] font-medium text-[#183F32]">${feat}</span>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 border-t border-[#183F32]/10 bg-white/60 px-6 py-4">
+              <button
+                type="button"
+                onclick="openRoomModal('${room.id}')"
+                class="flex-1 rounded-full border border-[#183F32] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#183F32] transition hover:bg-[#183F32]/5"
+              >
+                View Details
+              </button>
+              <button
+                type="button"
+                onclick="openBookingModal('${room.id}')"
+                class="flex-1 rounded-full bg-[#183F32] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white transition hover:bg-[#244C65]"
+              >
+                Book This Room
+              </button>
+            </div>
+          </article>
+        `
+        ).join("");
+      }
+
+      function renderFacilities() {
+        const container = document.getElementById("facilities-grid");
+        container.innerHTML = FACILITIES_DATA.map(
+          (fac) => `
+          <div class="rounded-2xl border border-[#183F32]/10 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+            <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#B9D8E8]/35 text-[#244C65]">
+              <i data-lucide="${fac.icon}" class="h-5 w-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-[#183F32]">${fac.title}</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#252C29]/75 leading-relaxed">${fac.desc}</p>
+          </div>
+        `
+        ).join("");
+      }
+
+      function renderExperiences() {
+        const container = document.getElementById("experiences-grid");
+        container.innerHTML = EXPERIENCES_DATA.map(
+          (exp, index) => `
+          <div class="exp-card group relative overflow-hidden rounded-3xl border border-white/15 bg-[#244C65]/40 ${
+            index === 6 ? "lg:col-span-3" : ""
+          }">
+            <div class="${index === 6 ? "h-64 sm:h-72" : "h-60"} w-full overflow-hidden">
+              <img src="${exp.image}" alt="${exp.title}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#102920] via-[#102920]/45 to-transparent"></div>
+            </div>
+            <div class="relative z-10 p-6 -mt-20">
+              <div class="mb-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-[#B9D8E8] backdrop-blur-sm">
+                <i data-lucide="${exp.icon}" class="h-3.5 w-3.5"></i>
+                <span>${exp.subtitle}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-white">${exp.title}</h3>
+              <p class="mt-2 text-sm text-white/85 leading-relaxed">${exp.description}</p>
+            </div>
+          </div>
+        `
+        ).join("");
+      }
+
+      function renderGallery() {
+        const tabsContainer = document.getElementById("gallery-tabs");
+        tabsContainer.innerHTML = GALLERY_CATEGORIES.map((cat) => {
+          const active = selectedGalleryCategory === cat;
+          return `
+            <button
+              type="button"
+              onclick="selectGalleryCategory('${cat}')"
+              class="rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition ${
+                active
+                  ? "bg-[#183F32] text-white shadow-sm"
+                  : "bg-white text-[#252C29] border border-[#183F32]/15 hover:border-[#183F32]"
+              }"
+            >
+              ${cat}
+            </button>
+          `;
+        }).join("");
+
+        filteredGalleryItems =
+          selectedGalleryCategory === "All"
+            ? [...GALLERY_ITEMS]
+            : GALLERY_ITEMS.filter((item) => item.category === selectedGalleryCategory);
+
+        const gridContainer = document.getElementById("gallery-grid");
+        gridContainer.innerHTML = filteredGalleryItems
+          .map(
+            (item, idx) => `
+            <button
+              type="button"
+              onclick="openLightbox(${idx})"
+              class="group relative overflow-hidden rounded-2xl bg-white text-left shadow-sm focus:outline-none focus:ring-2 focus:ring-[#183F32]"
+            >
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img src="${item.image}" alt="${item.title}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              </div>
+              <div class="flex items-center justify-between gap-2 p-4">
+                <div>
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#244C65]">${item.category}</span>
+                  <span class="font-serif text-base font-semibold text-[#183F32]">${item.title}</span>
+                </div>
+                <i data-lucide="maximize-2" class="h-4 w-4 shrink-0 text-[#183F32]/60 group-hover:text-[#183F32]"></i>
+              </div>
+            </button>
+          `
+          )
+          .join("");
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function selectGalleryCategory(category) {
+        selectedGalleryCategory = category;
+        renderGallery();
+      }
+
+      function renderTestimonials() {
+        const container = document.getElementById("testimonials-grid");
+        container.innerHTML = TESTIMONIALS_DATA.map(
+          (t) => `
+          <div class="flex flex-col justify-between rounded-3xl border border-[#183F32]/10 bg-[#F7F8F3] p-6 shadow-sm">
+            <div>
+              <div class="flex items-center gap-1 text-[#183F32] mb-4">
+                ${Array.from({ length: 5 })
+                  .map(() => `<i data-lucide="star" class="h-4 w-4 fill-[#183F32] text-[#183F32]"></i>`)
+                  .join("")}
+              </div>
+              <p class="text-sm italic leading-relaxed text-[#252C29]/85">“${t.review}”</p>
+            </div>
+            <div class="mt-6 border-t border-[#183F32]/10 pt-4">
+              <p class="font-serif text-base font-semibold text-[#183F32]">${t.name}</p>
+              <p class="text-xs text-[#244C65]">${t.stayExperience}</p>
+            </div>
+          </div>
+        `
+        ).join("");
+      }
+
+      // Room Detail Modal
+      function openRoomModal(roomId) {
+        const room = ROOMS_DATA.find((r) => r.id === roomId);
+        if (!room) return;
+        activeRoomObj = room;
+        activeRoomPhotoIndex = 0;
+        renderRoomModalContent();
+        document.getElementById("room-modal").classList.remove("hidden");
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeRoomModal() {
+        document.getElementById("room-modal").classList.add("hidden");
+        activeRoomObj = null;
+      }
+
+      function stepRoomPhoto(delta) {
+        if (!activeRoomObj) return;
+        const total = activeRoomObj.images.length;
+        activeRoomPhotoIndex = (activeRoomPhotoIndex + delta + total) % total;
+        renderRoomModalContent();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderRoomModalContent() {
+        if (!activeRoomObj) return;
+        document.getElementById("room-modal-img").src =
+          activeRoomObj.images[activeRoomPhotoIndex];
+        document.getElementById("room-modal-img").alt = activeRoomObj.name;
+
+        document.getElementById("room-modal-dots").innerHTML = activeRoomObj.images
+          .map(
+            (_, i) => `
+            <button
+              type="button"
+              onclick="activeRoomPhotoIndex=${i};renderRoomModalContent()"
+              class="h-2 rounded-full transition-all ${
+                activeRoomPhotoIndex === i ? "w-6 bg-white" : "w-2 bg-white/50"
+              }"
+            ></button>
+          `
+          )
+          .join("");
+
+        document.getElementById("room-modal-body").innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-widest text-[#244C65]">${activeRoomObj.code} ·${activeRoomObj.accentBadge}</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#183F32]">${activeRoomObj.name}</h3>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-2xl font-bold text-[#183F32]">${formatCurrency(activeRoomObj.pricePerNight)}</span>
+              <span class="text-xs text-[#252C29]/70"> / night</span>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base leading-relaxed text-[#252C29]/85">${activeRoomObj.fullDescription}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-2xl bg-white p-4 border border-[#183F32]/10 text-xs sm:text-sm">
+            <div><span class="font-semibold text-[#183F32]">Max Occupancy:</span> ${activeRoomObj.maxOccupancy}</div>
+            <div><span class="font-semibold text-[#183F32]">Bed Configuration:</span> ${activeRoomObj.bedConfiguration}</div>
+            <div><span class="font-semibold text-[#183F32]">Room Size:</span> ${activeRoomObj.sizeSqm} m²</div>
+            <div><span class="font-semibold text-[#183F32]">View Type:</span> ${activeRoomObj.viewType}</div>
+            <div class="sm:col-span-2"><span class="font-semibold text-[#183F32]">Bathroom Details:</span> ${activeRoomObj.bathroomDetails}</div>
+            <div class="sm:col-span-2"><span class="font-semibold text-[#183F32]">Check-In / Check-Out:</span> ${activeRoomObj.checkInOut}</div>
+          </div>
+
+          <div>
+            <h4 class="font-serif text-lg font-semibold text-[#183F32] mb-3">Included Amenities</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${activeRoomObj.amenities
+                .map(
+                  (a) => `
+                  <div class="flex items-center gap-2 text-xs sm:text-sm text-[#252C29]/85">
+                    <i data-lucide="check" class="h-4 w-4 shrink-0 text-[#183F32]"></i>
+                    <span>${a}</span>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row justify-end gap-3 pt-2">
+            <button type="button" onclick="closeRoomModal()" class="rounded-full border border-[#183F32]/30 px-5 py-3 text-sm font-medium text-[#252C29] hover:bg-black/5">
+              Close
+            </button>
+            <button
+              type="button"
+              onclick="const id='${activeRoomObj.id}';closeRoomModal();openBookingModal(id)"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-[#183F32] px-6 py-3 text-sm font-semibold text-white hover:bg-[#244C65]"
+            >
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              <span>Book This Room</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // Lightbox
+      function openLightbox(index) {
+        activeLightboxIndex = index;
+        updateLightboxUI();
+        document.getElementById("lightbox-modal").classList.remove("hidden");
+      }
+
+      function closeLightbox() {
+        document.getElementById("lightbox-modal").classList.add("hidden");
+        activeLightboxIndex = null;
+      }
+
+      function stepLightbox(delta) {
+        if (activeLightboxIndex === null) return;
+        const len = filteredGalleryItems.length;
+        activeLightboxIndex = (activeLightboxIndex + delta + len) % len;
+        updateLightboxUI();
+      }
+
+      function updateLightboxUI() {
+        const item = filteredGalleryItems[activeLightboxIndex];
+        if (!item) return;
+        document.getElementById("lightbox-img").src = item.image;
+        document.getElementById("lightbox-img").alt = item.title;
+        document.getElementById("lightbox-title").textContent = item.title;
+        document.getElementById("lightbox-caption").textContent =
+          `${item.category} ·${item.caption} (${activeLightboxIndex + 1} /${filteredGalleryItems.length})`;
+      }
+
+      // WhatsApp Booking System
+      function openBookingModal(presetRoomId = null, customDates = null) {
+        closeMobileMenu();
+        clearFormErrors();
+        document.getElementById("booking-ready-banner").classList.add("hidden");
+
+        if (presetRoomId) {
+          document.getElementById("book-room").value = presetRoomId;
+        }
+        if (customDates) {
+          if (customDates.checkIn) document.getElementById("book-checkin").value = customDates.checkIn;
+          if (customDates.checkOut) document.getElementById("book-checkout").value = customDates.checkOut;
+          if (customDates.adults !== undefined) document.getElementById("book-adults").value = customDates.adults;
+          if (customDates.children !== undefined) document.getElementById("book-children").value = customDates.children;
+        }
+
+        updateBookingSummary();
+        document.getElementById("booking-modal").classList.remove("hidden");
+      }
+
+      function closeBookingModal() {
+        document.getElementById("booking-modal").classList.add("hidden");
+      }
+
+      function clearFormErrors() {
+        ["name", "phone", "email", "room", "checkin", "checkout", "adults", "children"].forEach((key) => {
+          const el = document.getElementById("err-" + key);
+          if (el) {
+            el.textContent = "";
+            el.classList.add("hidden");
+          }
+        });
+      }
+
+      function showFieldError(key, msg) {
+        const el = document.getElementById("err-" + key);
+        if (el) {
+          el.textContent = msg;
+          el.classList.remove("hidden");
+        }
+      }
+
+      function updateBookingSummary() {
+        const fullName = document.getElementById("book-name").value.trim();
+        const roomId = document.getElementById("book-room").value;
+        const checkIn = document.getElementById("book-checkin").value;
+        const checkOut = document.getElementById("book-checkout").value;
+        const adults = Number(document.getElementById("book-adults").value || 0);
+        const children = Number(document.getElementById("book-children").value || 0);
+
+        const room = ROOMS_DATA.find((r) => r.id === roomId) || ROOMS_DATA[0];
+        const nights = calculateNights(checkIn, checkOut);
+        const total = nights * room.pricePerNight;
+
+        document.getElementById("sum-name").textContent = fullName || "—";
+        document.getElementById("sum-room").textContent = room.name;
+        document.getElementById("sum-checkin").textContent = checkIn || "—";
+        document.getElementById("sum-checkout").textContent = checkOut || "—";
+        document.getElementById("sum-nights").textContent = nights;
+        document.getElementById("sum-guests").textContent = `${adults} Adults,${children} Children`;
+        document.getElementById("sum-rate").textContent = formatCurrency(room.pricePerNight);
+        document.getElementById("sum-total").textContent = formatCurrency(total);
+      }
+
+      function handleConfirmWhatsApp(e) {
+        e.preventDefault();
+        clearFormErrors();
+
+        const fullName = document.getElementById("book-name").value.trim();
+        const phone = document.getElementById("book-phone").value.trim();
+        const email = document.getElementById("book-email").value.trim();
+        const roomId = document.getElementById("book-room").value;
+        const checkIn = document.getElementById("book-checkin").value;
+        const checkOut = document.getElementById("book-checkout").value;
+        const adults = Number(document.getElementById("book-adults").value);
+        const children = Number(document.getElementById("book-children").value);
+        const specialRequests = document.getElementById("book-requests").value.trim();
+
+        let hasError = false;
+        if (!fullName) {
+          showFieldError("name", "Full name is required.");
+          hasError = true;
+        }
+        const cleanPhone = phone.replace(/[^\d+]/g, "");
+        if (!cleanPhone || cleanPhone.length < 7) {
+          showFieldError("phone", "Please enter a valid WhatsApp phone number.");
+          hasError = true;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email || !emailRegex.test(email)) {
+          showFieldError("email", "Please enter a valid email address.");
+          hasError = true;
+        }
+        if (!roomId) {
+          showFieldError("room", "Please select a room or suite.");
+          hasError = true;
+        }
+        if (!checkIn) {
+          showFieldError("checkin", "Check-in date is required.");
+          hasError = true;
+        }
+        const nights = calculateNights(checkIn, checkOut);
+        if (!checkOut || nights <= 0) {
+          showFieldError("checkout", "Check-out date must be later than check-in date.");
+          hasError = true;
+        }
+        if (isNaN(adults) || adults < 1) {
+          showFieldError("adults", "At least 1 adult is required.");
+          hasError = true;
+        }
+        if (isNaN(children) || children < 0) {
+          showFieldError("children", "Children count cannot be negative.");
+          hasError = true;
+        }
+
+        if (hasError) return;
+
+        const room = ROOMS_DATA.find((r) => r.id === roomId) || ROOMS_DATA[0];
+        const total = nights * room.pricePerNight;
+
+        const message = [
+          "Hello! I would like to make a reservation at your homestay.",
+          "",
+          "BOOKING DETAILS",
+          "",
+          `Guest Name: ${fullName}`,
+          `Phone Number: ${phone}`,
+          `Email: ${email}`, "", `Room: ${room.name}`,
+          `Check-in: ${checkIn}`, `Check-out: ${checkOut}`,
+          `Duration: ${nights}${nights === 1 ? "night" : "nights"}`,
+          "",
+          `Adults: ${adults}`, `Children: ${children}`,
+          "",
+          `Price Per Night: ${formatCurrency(room.pricePerNight)}`,
+          `Estimated Total: ${formatCurrency(total)}`,
+          "",
+          `Special Requests: ${specialRequests || "None"}`,
+          "",
+          "Please confirm room availability and reservation details.",
+          "",
+          "Thank you!",
+        ].join("\n");
+
+        const waUrl = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        const banner = document.getElementById("booking-ready-banner");
+        banner.innerHTML = `WhatsApp inquiry link generated for <strong>+${DEMO_WHATSAPP_NUMBER}</strong>. <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Open WhatsApp again if popup was blocked</a>.`;
+        banner.classList.remove("hidden");
+
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+
+      // Hero Quick Search
+      function handleHeroSearch(e) {
+        e.preventDefault();
+        const checkIn = document.getElementById("search-checkin").value;
+        const checkOut = document.getElementById("search-checkout").value;
+        const adults = Number(document.getElementById("search-adults").value);
+        const children = Number(document.getElementById("search-children").value);
+        const banner = document.getElementById("search-banner");
+
+        const nights = calculateNights(checkIn, checkOut);
+        if (!checkIn || !checkOut || nights <= 0) {
+          banner.textContent = "Please choose a check-out date later than your check-in date.";
+          banner.classList.remove("hidden");
+          return;
+        }
+
+        const totalGuests = adults + children;
+        const matched =
+          ROOMS_DATA.find((r) => r.maxAdults + r.maxChildren >= totalGuests && r.maxAdults >= adults) ||
+          ROOMS_DATA[0];
+
+        banner.textContent = `${nights}${nights === 1 ? "night" : "nights"} available for ${adults} adult(s) &${children} child(ren). Opening reservation form...`;
+        banner.classList.remove("hidden");
+
+        openBookingModal(matched.id, { checkIn, checkOut, adults, children });
+      }
+
+      // Navigation & Mobile Drawer
+      function toggleMobileMenu() {
+        const drawer = document.getElementById("mobile-drawer");
+        const iconOpen = document.getElementById("menu-icon-open");
+        const iconClose = document.getElementById("menu-icon-close");
+        const isHidden = drawer.classList.contains("hidden");
+        drawer.classList.toggle("hidden", !isHidden);
+        iconOpen.classList.toggle("hidden", isHidden);
+        iconClose.classList.toggle("hidden", !isHidden);
+      }
+
+      function closeMobileMenu() {
+        document.getElementById("mobile-drawer").classList.add("hidden");
+        document.getElementById("menu-icon-open").classList.remove("hidden");
+        document.getElementById("menu-icon-close").classList.add("hidden");
+      }
+
+      // Device Preview Mode Switcher
+      function setPreviewMode(mode) {
+        currentPreviewMode = mode;
+        const shell = document.getElementById("viewport-shell");
+        const header = document.getElementById("main-header");
+        const desktopNav = document.getElementById("desktop-nav");
+        const mobileToggle = document.getElementById("mobile-menu-toggle");
+
+        document.querySelectorAll(".preview-btn").forEach((btn) => {
+          const isActive = btn.getAttribute("data-preview-btn") === mode;
+          btn.className = `preview-btn flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+            isActive
+              ? mode === "responsive"
+                ? "bg-[#183F32] text-white"
+                : "bg-[#244C65] text-white"
+              : "text-white/75 hover:text-white"
+          }`;
+        });
+
+        if (mode === "mobile") {
+          shell.className =
+            "max-w-[390px] mx-auto my-6 rounded-[2.25rem] shadow-2xl border-[10px] border-[#252C29] overflow-hidden bg-[#F7F8F3]";
+          header.classList.remove("fixed", "left-0", "right-0");
+          header.classList.add("sticky", "top-0");
+          desktopNav.className = "hidden";
+          mobileToggle.classList.remove("hidden");
+        } else if (mode === "tablet") {
+          shell.className =
+            "max-w-[820px] mx-auto my-6 rounded-[1.75rem] shadow-2xl border-[10px] border-[#252C29] overflow-hidden bg-[#F7F8F3]";
+          header.classList.remove("fixed", "left-0", "right-0");
+          header.classList.add("sticky", "top-0");
+          desktopNav.className = "hidden";
+          mobileToggle.classList.remove("hidden");
+        } else if (mode === "desktop") {
+          shell.className = "w-full min-w-[1024px] bg-[#F7F8F3] overflow-x-auto";
+          header.classList.remove("sticky");
+          header.classList.add("fixed", "top-0", "left-0", "right-0");
+          desktopNav.className = "flex items-center gap-6 text-sm font-medium";
+          mobileToggle.classList.add("hidden");
+        } else {
+          shell.className = "w-full bg-[#F7F8F3] overflow-x-clip";
+          header.classList.remove("sticky");
+          header.classList.add("fixed", "top-0", "left-0", "right-0");
+          desktopNav.className = "hidden lg:flex items-center gap-6 text-sm font-medium";
+          mobileToggle.className =
+            "inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border transition border-white/30 bg-white/10 text-white backdrop-blur-sm";
+        }
+      }
+
+      // Scroll Header Styling
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scrolled = window.scrollY > 40;
+          const header = document.getElementById("main-header");
+          const logoBadge = document.getElementById("nav-logo-badge");
+          const logoSub = document.getElementById("nav-logo-sub");
+          const bookBtn = document.getElementById("nav-book-btn");
+          const navLinks = document.querySelectorAll(".nav-link");
+
+          if (scrolled) {
+            header.classList.remove("bg-gradient-to-b", "from-[#183F32]/75", "to-transparent", "text-white");
+            header.classList.add("bg-[#F7F8F3]/95", "text-[#252C29]", "shadow-sm", "backdrop-blur-md", "border-b", "border-[#183F32]/10");
+            logoBadge.classList.remove("border-white/40", "bg-white/10", "text-white");
+            logoBadge.classList.add("border-[#183F32]", "bg-[#183F32]", "text-white");
+            logoSub.classList.replace("text-[#B9D8E8]", "text-[#244C65]");
+            bookBtn.classList.remove("bg-white", "text-[#183F32]", "hover:bg-[#B9D8E8]");
+            bookBtn.classList.add("bg-[#183F32]", "text-white", "hover:bg-[#244C65]");
+            navLinks.forEach((l) => l.classList.replace("text-white/95", "text-[#252C29]"));
+          } else {
+            header.classList.add("bg-gradient-to-b", "from-[#183F32]/75", "to-transparent", "text-white");
+            header.classList.remove("bg-[#F7F8F3]/95", "text-[#252C29]", "shadow-sm", "backdrop-blur-md", "border-b", "border-[#183F32]/10");
+            logoBadge.classList.add("border-white/40", "bg-white/10", "text-white");
+            logoBadge.classList.remove("border-[#183F32]", "bg-[#183F32]");
+            logoSub.classList.replace("text-[#244C65]", "text-[#B9D8E8]");
+            bookBtn.classList.add("bg-white", "text-[#183F32]", "hover:bg-[#B9D8E8]");
+            bookBtn.classList.remove("bg-[#183F32]", "text-white", "hover:bg-[#244C65]");
+            navLinks.forEach((l) => l.classList.replace("text-[#252C29]", "text-white/95"));
+          }
+        },
+        { passive: true }
+      );
+
+      // Keyboard Support for Modals
+      window.addEventListener("keydown", (e) => {
+        if (activeLightboxIndex !== null) {
+          if (e.key === "Escape") closeLightbox();
+          if (e.key === "ArrowRight") stepLightbox(1);
+          if (e.key === "ArrowLeft") stepLightbox(-1);
+        } else if (activeRoomObj && e.key === "Escape") {
+          closeRoomModal();
+        } else if (!document.getElementById("booking-modal").classList.contains("hidden") && e.key === "Escape") {
+          closeBookingModal();
+        }
+      });
+
+      // Initialize App on Load
+      document.addEventListener("DOMContentLoaded", () => {
+        const today = getOffsetDateISO(0);
+        const tomorrow = getOffsetDateISO(1);
+        const dayThree = getOffsetDateISO(3);
+
+        // Set default dates
+        const searchIn = document.getElementById("search-checkin");
+        const searchOut = document.getElementById("search-checkout");
+        const bookIn = document.getElementById("book-checkin");
+        const bookOut = document.getElementById("book-checkout");
+
+        searchIn.min = today;
+        searchIn.value = tomorrow;
+        searchOut.min = tomorrow;
+        searchOut.value = dayThree;
+
+        bookIn.min = today;
+        bookIn.value = tomorrow;
+        bookOut.min = tomorrow;
+        bookOut.value = dayThree;
+
+        // Populate Room Dropdown
+        const bookRoomSelect = document.getElementById("book-room");
+        bookRoomSelect.innerHTML = ROOMS_DATA.map(
+          (r) => `<option value="${r.id}">${r.name} (${formatCurrency(r.pricePerNight)}/night)</option>`
+        ).join("");
+
+        // Set WhatsApp Contact Links
+        const waIntroUrl = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          "Hello Aurelia Ridge! I would like to inquire about a stay at your mountain sanctuary."
+        )}`;
+        document.getElementById("whatsapp-direct-link").href = waIntroUrl;
+        document.getElementById("footer-whatsapp-icon").href = waIntroUrl;
+        document.getElementById("contact-phone-display").textContent = `+${DEMO_WHATSAPP_NUMBER} (Demo Desk)`; document.getElementById("footer-phone-display").textContent = `+${DEMO_WHATSAPP_NUMBER}`;
+
+        // Render Dynamic Sections
+        renderRooms();
+        renderFacilities();
+        renderExperiences();
+        renderGallery();
+        renderTestimonials();
+        updateBookingSummary();
+
+        if (window.lucide) {
+          lucide.createIcons();
+        }
+      });
+    </script>
+  </body>
+</html>
